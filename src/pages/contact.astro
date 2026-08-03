@@ -1,0 +1,61 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+// TODO: 아래 이메일을 실제 연락 가능한 주소로 바꾸세요.
+// (예: 개인 지메일, 또는 도메인 메일 contact@tomust.kr)
+const CONTACT_EMAIL = 'your-email@example.com';
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={`문의 | ${SITE_TITLE}`} description={`${SITE_TITLE}에 문의하기`} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article class="page">
+				<h1>문의</h1>
+				<p>
+					제휴 제안, 글 수정 요청, 오류 제보 등 어떤 내용이든 아래 이메일로 연락 주세요.
+					최대한 빠르게 답변드리겠습니다.
+				</p>
+
+				<p class="email-box">
+					📧 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				</p>
+
+				<p class="note">
+					* 답변에는 영업일 기준 2~3일이 걸릴 수 있습니다.
+				</p>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.page {
+		max-width: 720px;
+		margin: 0 auto;
+		line-height: 1.8;
+	}
+	.page h1 {
+		border-bottom: 2px solid var(--accent);
+		padding-bottom: 0.3em;
+	}
+	.email-box {
+		font-size: 1.2rem;
+		font-weight: 700;
+		background: rgb(var(--gray-light));
+		padding: 1rem 1.2rem;
+		border-radius: 8px;
+	}
+	.note {
+		color: rgb(var(--gray));
+		font-size: 0.9rem;
+	}
+</style>

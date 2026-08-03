@@ -1,0 +1,80 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+const CONTACT_EMAIL = 'your-email@example.com'; // contact.astro와 동일하게 맞추세요
+const EFFECTIVE_DATE = '2026년 8월 3일';
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead
+			title={`개인정보처리방침 | ${SITE_TITLE}`}
+			description={`${SITE_TITLE} 개인정보처리방침`}
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article class="page">
+				<h1>개인정보처리방침</h1>
+				<p>
+					{SITE_TITLE}(이하 '본 사이트')은(는) 이용자의 개인정보를 중요하게 생각하며, 관련
+					법령을 준수합니다.
+				</p>
+
+				<h2>1. 수집하는 정보</h2>
+				<p>
+					본 사이트는 별도의 회원가입을 받지 않으며, 방문 시 쿠키·접속 로그·기기 정보 등이
+					자동으로 수집될 수 있습니다.
+				</p>
+
+				<h2>2. 쿠키 및 광고</h2>
+				<p>
+					본 사이트는 Google AdSense 등 제3자 광고 서비스를 이용합니다. Google을 포함한 제3자
+					광고 공급업체는 쿠키를 사용하여 이용자의 방문 기록에 기반한 맞춤형 광고를 제공합니다.
+					이용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener"
+						>Google 광고 설정</a
+					>에서 맞춤 광고를 비활성화할 수 있습니다.
+				</p>
+
+				<h2>3. 수집 목적</h2>
+				<p>서비스 개선, 통계 분석, 광고 게재를 위해 사용됩니다.</p>
+
+				<h2>4. 제3자 제공</h2>
+				<p>
+					법령에 근거하거나 이용자 동의가 있는 경우를 제외하고 개인정보를 제3자에게 제공하지
+					않습니다.
+				</p>
+
+				<h2>5. 문의</h2>
+				<p>
+					개인정보 관련 문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				</p>
+
+				<h2>6. 시행일</h2>
+				<p>본 방침은 {EFFECTIVE_DATE}부터 시행됩니다.</p>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.page {
+		max-width: 720px;
+		margin: 0 auto;
+		line-height: 1.8;
+	}
+	.page h1 {
+		border-bottom: 2px solid var(--accent);
+		padding-bottom: 0.3em;
+	}
+	.page h2 {
+		margin-top: 1.8rem;
+		font-size: 1.15rem;
+	}
+</style>

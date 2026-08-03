@@ -1,0 +1,42 @@
+---
+import { SITE_TITLE } from '../consts';
+const today = new Date();
+---
+
+<footer>
+	<div class="footer-links">
+		<a href="/about">소개</a>
+		<a href="/contact">문의</a>
+		<a href="/privacy">개인정보처리방침</a>
+	</div>
+	<p class="copyright">
+		&copy; {today.getFullYear()} {SITE_TITLE}. All rights reserved.
+	</p>
+</footer>
+<style>
+	footer {
+		padding: 2em 1em 4em 1em;
+		background: linear-gradient(var(--gray-gradient)) no-repeat;
+		color: rgb(var(--gray));
+		text-align: center;
+	}
+	.footer-links {
+		display: flex;
+		justify-content: center;
+		gap: 1.5em;
+		margin-bottom: 1em;
+		flex-wrap: wrap;
+	}
+	.footer-links a {
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.footer-links a:hover {
+		color: var(--accent);
+	}
+	.copyright {
+		margin: 0;
+		font-size: 0.85em;
+	}
+</style>
